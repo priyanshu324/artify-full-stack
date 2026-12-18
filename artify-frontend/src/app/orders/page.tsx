@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { orders } from "@/src/data/orders";
 import { Order } from "@/src/types/order";
-import { useCartStore } from "@/src/store/cartStore";
+import { useZDispatch } from "@/src/store/redux/hooks";
+import { addToCart } from "@/src/store/redux/zCart/zCartSlice";
 import Toast from "@/src/components/ui/Toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -11,7 +12,7 @@ import { useState } from "react";
 export default function OrdersPage() {
   const myOrders: Order[] = orders;
 
-  const addToCart = useCartStore((s) => s.addToCart);
+  const dispatch = useZDispatch();
   const [toast, setToast] = useState<string | null>(null);
   const router = useRouter();
 
@@ -25,14 +26,17 @@ export default function OrdersPage() {
     if (!order || !order.items.length) return;
 
     order.items.forEach((it) => {
-      addToCart({
-        id: it.id,
-        name: it.name,
-        price: it.price,
-        img: it.img,
-        slug: it.slug,
-        quantity: 1,
-      });
+      dispatch(
+        addToCart({
+          id: it.id,
+          name: it.name,
+          price: it.price,
+          img: it.img,
+          slug: it.slug,
+          quantity: 1,
+          description: undefined,
+        })
+      );
     });
 
     showToast("Items added to cart again");

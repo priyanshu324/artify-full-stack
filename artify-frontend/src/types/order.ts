@@ -13,6 +13,8 @@ export interface TrackingStep {
   id: number;
   title: string;
   subtitle?: string;
+  status?: string;
+  note?: string;
   date: string;
   completed: boolean;
 }

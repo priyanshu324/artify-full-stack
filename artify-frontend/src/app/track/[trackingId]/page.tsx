@@ -18,7 +18,7 @@ const getMockOrderByTrackingId = (trackingId: string): Order | null => {
         status: "Shipped", // Let's use a different status for this example
         shippingAddress: "123 Art Avenue, Creativity City, 110022, India",
         items: [
-            { id: 1, name: "Abstract Dreams Canvas", img: "/shop/thumb1.svg", price: 4500, quantity: 1 }
+            { id: 1, slug: "abstract-dreams-canvas", name: "Abstract Dreams Canvas", img: "/shop/thumb1.svg", price: 4500, quantity: 1 }
         ],
         subtotal: 4500,
         shippingFee: 0,

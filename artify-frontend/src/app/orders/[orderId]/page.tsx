@@ -5,6 +5,7 @@ import OrderDetails from "@/src/components/orders/OrderDetails"; // Your existin
 import OrderTracking from "@/src/components/orders/OrderTracking"; // The new component
 import { Order } from "@/src/types/order"; // Your main Order type
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowLeftIcon } from "@heroicons/react/24/solid";
 
 // --- MOCK DATA: In production, you would fetch this from your API ---
@@ -18,9 +19,9 @@ const getMockOrder = (orderId: string): Order => ({
     shippingPhone: "9876543210",
     items: [
         {
-            id: 1, name: "Abstract Dreams Canvas", img: "/home/products/product1.svg", price: 4500, quantity: 1
+            id: 1, slug: "abstract-dreams-canvas", name: "Abstract Dreams Canvas", img: "/home/products/product1.svg", price: 4500, quantity: 1
         },
-        { id: 2, name: "Ceramic Sculpture 'The Thinker'", img: "/home/products/product1.svg", price: 7800, quantity: 1 },
+        { id: 2, slug: "ceramic-sculpture-the-thinker", name: "Ceramic Sculpture 'The Thinker'", img: "/home/products/product1.svg", price: 7800, quantity: 1 },
     ],
     subtotal: 12300,
     shippingFee: 0,
@@ -37,9 +38,10 @@ const getMockOrder = (orderId: string): Order => ({
 });
 
 // The Page Component
-export default function OrderDetailPage({ params }: { params: { orderId: string } }) {
-    // Fetch the mock order data
-    const order = getMockOrder(params.orderId);
+export default function OrderDetailPage() {
+    // Client component: read the route param with useParams (Next 16 passes `params` as a Promise)
+    const { orderId } = useParams<{ orderId: string }>();
+    const order = getMockOrder(orderId);
 
     if (!order) {
         return <div>Order not found.</div>;
