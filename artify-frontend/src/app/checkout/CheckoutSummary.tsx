@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { useCartStore } from "@/src/store/cartStore";
 import { useRouter } from "next/navigation";
 import type { AddressShape } from "./CheckoutAddress";
-import type { PaymentShape } from "./CheckoutPayment";
-import { useWishlistStore } from "@/src/store/wishlistStore";
+import type { PaymentMethod } from "./CheckoutPayment";
+import { useZDispatch, useZSelector } from "@/src/store/redux/hooks";
+import { clearCart } from "@/src/store/redux/zCart/zCartSlice";
+
+type PaymentShape = { method: PaymentMethod };
 
 export default function CheckoutSummary({
     address,
@@ -16,10 +18,10 @@ export default function CheckoutSummary({
     payment: PaymentShape | null;
     onPrev: () => void;
 }) {
-    const items = useWishlistStore((s) => s.items);
+    const items = useZSelector((s) => s.zCart.items);
+    const dispatch = useZDispatch();
     const router = useRouter();
-    const subtotal = items.reduce((acc, it) => acc + it.price, 0);
-    const clearCart = useCartStore((s) => s.clearCart);
+    const subtotal = items.reduce((acc, it) => acc + it.price * it.quantity, 0);
 
     const [coupon, setCoupon] = useState("");
     const [discount, setDiscount] = useState(0);
@@ -53,7 +55,7 @@ export default function CheckoutSummary({
         };
 
         // clear cart then navigate to success page
-        clearCart();
+        dispatch(clearCart());
         router.push(`/checkout/success?orderId=${order.id}`);
     };
 

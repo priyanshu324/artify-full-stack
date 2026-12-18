@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface ZCartItem {
-  description: any;
+  description?: string;
   id: number;
   name: string;
   price: number;

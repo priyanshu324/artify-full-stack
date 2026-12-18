@@ -5,6 +5,7 @@ import Navbar from "../components/navbar/NavBar";
 import Footer from "../components/footer/Footer";
 import CartDrawer from "../components/cart/CartDrawer";
 import WishlistDrawer from "../components/wishlist/WishlistDrawer";
+import Providers from "./Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Providers>
         <Navbar />
         {/* Page Content */}
 
@@ -38,6 +40,7 @@ export default function RootLayout({
         <CartDrawer />
         <WishlistDrawer />
         <Footer />
+        </Providers>
 
       </body>
     </html>

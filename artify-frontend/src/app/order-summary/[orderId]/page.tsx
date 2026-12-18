@@ -4,15 +4,15 @@ import { orders } from "@/src/data/orders";
 
 /**
  * Server component page for Order Summary.
- * Must be a server component so `params` is a plain object (not a Promise).
+ * In Next 16 `params` is a Promise and must be awaited.
  */
-export default function OrderSummaryPage({
+export default async function OrderSummaryPage({
     params,
 }: {
-    params: { orderId: string };
+    params: Promise<{ orderId: string }>;
 }) {
-    // sync access to params is OK in a server component
-    const order = orders.find((o) => o.orderId === params.orderId);
+    const { orderId } = await params;
+    const order = orders.find((o) => o.orderId === orderId);
 
     if (!order) {
         return <div className="py-20 text-center">Not found</div>;
